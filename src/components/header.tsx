@@ -92,6 +92,7 @@ export default function Header() {
     const getPageTitle = () => {
         if (location.pathname.startsWith("/documents")) return "Documents";
         if (location.pathname.startsWith("/chat")) return "Chat Assistant";
+        if (location.pathname.startsWith("/team")) return "Team";
         return "Rio AI";
     };
 

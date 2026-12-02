@@ -15,7 +15,13 @@ import type {
     AuthTokens, 
     RegisterRequest, 
     PasswordChangeRequest, 
-    PasswordChangeResponse 
+    PasswordChangeResponse,
+    Invitation,
+    InvitationCreated,
+    InvitationPreview,
+    AcceptInviteRequest,
+    MemberRole,
+    MemberUpdateRequest,
 } from "../types";
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1';
@@ -171,7 +177,9 @@ export async function apiRequest<T>(
     const isAuthEndpoint =
         endpoint.startsWith('/auth/login') ||
         endpoint.startsWith('/auth/refresh') ||
-        endpoint.startsWith('/auth/register');
+        endpoint.startsWith('/auth/register') ||
+        endpoint.startsWith('/auth/accept-invite') ||
+        endpoint.startsWith('/auth/invitations');
 
     if (response.status === 401 && !isAuthEndpoint) {
         if (getRefreshToken()) {
@@ -264,4 +272,46 @@ export async function registerUser(data: RegisterRequest): Promise<AuthTokens> {
  */
 export async function changePassword(data: PasswordChangeRequest): Promise<PasswordChangeResponse> {
     return apiPost<PasswordChangeResponse>('/auth/change-password', data);
+}
+
+// ─── Team / Invitations ──────────────────────────────
+
+/** List members of the current user's organization (admin only). */
+export function listMembers(): Promise<User[]> {
+    return apiGet<User[]>('/users/');
+}
+
+/** Change a member's role or active status (admin only). */
+export function updateMember(userId: string, data: MemberUpdateRequest): Promise<User> {
+    return apiPatch<User>(`/users/${userId}`, data);
+}
+
+/** Invite someone to the organization (admin only). The token is returned only here. */
+export function createInvitation(email: string, role: MemberRole): Promise<InvitationCreated> {
+    return apiPost<InvitationCreated>('/users/invitations', { email, role });
+}
+
+export function listInvitations(): Promise<Invitation[]> {
+    return apiGet<Invitation[]>('/users/invitations');
+}
+
+export function revokeInvitation(id: string): Promise<{ message: string }> {
+    return apiDelete<{ message: string }>(`/users/invitations/${id}`);
+}
+
+/** Build the shareable link for an invitation token. */
+export function buildInviteLink(token: string): string {
+    return `${window.location.origin}/accept-invite?token=${encodeURIComponent(token)}`;
+}
+
+/** Public: show which organization an invite token belongs to. */
+export function previewInvitation(token: string): Promise<InvitationPreview> {
+    return apiPost<InvitationPreview>('/auth/invitations/preview', { token });
+}
+
+/** Public: accept an invite, create the account and sign in. */
+export async function acceptInvitation(data: AcceptInviteRequest): Promise<AuthTokens> {
+    const res = await apiPost<AuthTokens>('/auth/accept-invite', data);
+    saveTokens(res.access_token, res.refresh_token);
+    return res;
 }
