@@ -27,8 +27,8 @@ import { ThemeToggle } from "../components/theme-toggle";
 
 export default function LoginPage() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState("alice@acme.com");
-  const [password, setPassword] = useState("MyStr0ngP@ssword!");
+  const [email, setEmail] = useState("demo-user@rio-ai.com");
+  const [password, setPassword] = useState("Rio@1234");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -62,8 +62,8 @@ export default function LoginPage() {
   };
 
   const handleFillDemo = () => {
-    setEmail("alice@acme.com");
-    setPassword("MyStr0ngP@ssword!");
+    setEmail("demo-user@rio-ai.com");
+    setPassword("Rio@1234");
     setError(null);
   };
 
