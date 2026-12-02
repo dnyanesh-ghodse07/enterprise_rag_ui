@@ -23,6 +23,7 @@ import {
     Files,
     Trash2,
     User2,
+    Users,
 } from "lucide-react";
 
 export function AppSidebar() {
@@ -96,6 +97,7 @@ export function AppSidebar() {
 
     const isDocumentsActive = location.pathname.startsWith("/documents");
     const isChatActive = location.pathname.startsWith("/chat");
+    const isTeamActive = location.pathname.startsWith("/team");
 
     return (
         <Sidebar className="border-r border-border/80 bg-sidebar">
@@ -159,6 +161,22 @@ export function AppSidebar() {
                         <Files className="size-4 mr-2 shrink-0 text-purple-500" />
                         <span className="truncate">Documents & Collections</span>
                     </Button>
+
+                    {currentUser?.role === "admin" && (
+                        <Button
+                            variant={isTeamActive ? "secondary" : "ghost"}
+                            size="sm"
+                            onClick={() => {
+                                if (isMobile) setOpenMobile(false);
+                                navigate("/team");
+                            }}
+                            className={`w-full justify-start text-xs h-8.5 font-medium px-2.5 ${isTeamActive ? "bg-sidebar-accent text-sidebar-accent-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
+                                }`}
+                        >
+                            <Users className="size-4 mr-2 shrink-0 text-emerald-500" />
+                            <span className="truncate">Team</span>
+                        </Button>
+                    )}
                 </SidebarGroup>
 
                 <Separator className="my-1 opacity-60" />

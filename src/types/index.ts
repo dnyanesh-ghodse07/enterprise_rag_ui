@@ -49,6 +49,44 @@ export interface PasswordChangeResponse {
     message: string;
 }
 
+// ─── Team / Invitation Types ─────────────────────────
+export type MemberRole = 'viewer' | 'editor' | 'admin';
+export type InvitationStatus = 'pending' | 'accepted' | 'revoked' | 'expired';
+
+export interface Invitation {
+    id: string;
+    email: string;
+    role: MemberRole;
+    status: InvitationStatus;
+    expires_at: string;
+    created_at: string;
+    accepted_at?: string | null;
+    invited_by_name?: string | null;
+}
+
+/** Returned only once, when the invitation is created. */
+export interface InvitationCreated extends Invitation {
+    token: string;
+}
+
+export interface InvitationPreview {
+    email: string;
+    role: MemberRole;
+    tenant_name: string;
+    expires_at: string;
+}
+
+export interface AcceptInviteRequest {
+    token: string;
+    full_name: string;
+    password: string;
+}
+
+export interface MemberUpdateRequest {
+    role?: MemberRole;
+    is_active?: boolean;
+}
+
 export interface TokenRefreshRequest {
     refresh_token: string;
 }

@@ -8,6 +8,8 @@ import CollectionDetailPage from "./pages/CollectionDetailPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import ChatPage from "./pages/ChatPage";
+import TeamPage from "./pages/TeamPage";
+import AcceptInvitePage from "./pages/AcceptInvitePage";
 import AppLayout from "./layout/app-layout";
 
 const router = createBrowserRouter([
@@ -46,6 +48,10 @@ const router = createBrowserRouter([
       {
         path: "/documents/:id",
         element: <DocumentDetailPage />,
+      },
+      {
+        path: "/team",
+        element: <TeamPage />,
       }
     ]
   },
@@ -56,6 +62,10 @@ const router = createBrowserRouter([
   {
     path: "/register",
     element: <RegisterPage />
+  },
+  {
+    path: "/accept-invite",
+    element: <AcceptInvitePage />
   },
 ])
 
