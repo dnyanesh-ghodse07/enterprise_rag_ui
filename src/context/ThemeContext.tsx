@@ -25,7 +25,7 @@ function getSystemTheme(): "light" | "dark" {
 export function ThemeProvider({
     children,
     defaultTheme = "system",
-    storageKey = "cognix-theme",
+    storageKey = "rioai-theme",
 }: ThemeProviderProps) {
     const [theme, setThemeState] = useState<Theme>(() => {
         if (typeof window === "undefined") return defaultTheme;
