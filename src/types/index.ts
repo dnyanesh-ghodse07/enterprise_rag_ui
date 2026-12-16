@@ -161,8 +161,8 @@ export type StreamEvent =
     | { type: 'plan'; query_type: string; rewritten_query: string }
     | { type: 'sources'; sources: SourceReference[] }
     | { type: 'token'; content: string }
-    | { type: 'done'; conversation_id: string }
-    | { type: 'error'; message: string };
+    | { type: 'done'; conversation_id: string; metadata: ChatMetadata }
+    | { type: 'error'; error: { message: string } };
 
 // ─── UI State Types ──────────────────────────────────
 export type ChatStatus = 'idle' | 'searching' | 'streaming' | 'complete' | 'error';

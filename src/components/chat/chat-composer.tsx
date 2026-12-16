@@ -5,7 +5,7 @@ import { Spinner } from "../ui/spinner";
 import { useChat } from "../../context/ChatContext";
 
 export function ChatComposer() {
-    const { chatError, handleChat, loadingSubmit, question, setQuestion } = useChat();
+    const { chatError, handleChat, loadingConversation, loadingSubmit, question, setQuestion } = useChat();
     const textareaRef = useRef<HTMLTextAreaElement>(null);
 
     // Auto-grow textarea height to fit content up to 160px
@@ -21,7 +21,7 @@ export function ChatComposer() {
     const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
         if (e.key === "Enter" && !e.shiftKey) {
             e.preventDefault();
-            if (question.trim() && !loadingSubmit) {
+            if (canSubmit) {
                 handleChat();
             }
         }
@@ -34,7 +34,7 @@ export function ChatComposer() {
         }
     };
 
-    const canSubmit = Boolean(question.trim()) && !loadingSubmit;
+    const canSubmit = Boolean(question.trim()) && !loadingSubmit && !loadingConversation;
 
     return (
         <div className="w-full max-w-3xl mx-auto px-2.5 sm:px-4 pb-2 sm:pb-4 pt-1 shrink-0">

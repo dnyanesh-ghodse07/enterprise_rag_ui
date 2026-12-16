@@ -34,10 +34,7 @@ The web client for **Rio AI**, an AI-powered knowledge management and chat assis
 # 1. Install dependencies
 npm install
 
-# 2. Configure environment (optional — defaults to localhost:8000)
-cp .env.example .env.local
-
-# 3. Start the dev server
+# 2. Start the dev server
 npm run dev
 ```
 
@@ -58,15 +55,19 @@ The app will be available at **http://localhost:5173**.
 
 ## Environment Variables
 
-| Variable        | Default                          | Description                    |
-| --------------- | -------------------------------- | ------------------------------ |
-| `VITE_API_URL`  | `http://localhost:8000/api/v1`   | Base URL for the backend API   |
+| Variable              | Default                        | Description                                             |
+| --------------------- | ------------------------------ | ------------------------------------------------------- |
+| `VITE_API_URL`        | `http://localhost:8000/api/v1` | Base URL for the backend API                            |
+| `VITE_CHAT_STREAMING` | `true`                         | Show replies as they arrive. Set `false` for full replies. |
 
 Create a `.env.local` file in the project root to override defaults:
 
 ```env
 VITE_API_URL=https://api.example.com/api/v1
+VITE_CHAT_STREAMING=false
 ```
+
+Restart the dev server or rebuild the frontend after changing the flag. For Docker builds, pass `--build-arg VITE_CHAT_STREAMING=false` to use full replies.
 
 ---
 

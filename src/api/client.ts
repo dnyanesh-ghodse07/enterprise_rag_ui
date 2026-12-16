@@ -28,6 +28,13 @@ const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1';
 
 export const GENERIC_API_ERROR_MESSAGE = 'Something went wrong. Please try again.';
 
+function throwRequestFailure(cause: unknown, signal?: AbortSignal | null): never {
+    if (signal?.aborted) {
+        throw cause;
+    }
+    throw new Error(GENERIC_API_ERROR_MESSAGE, { cause });
+}
+
 export class ApiError extends Error {
     readonly status: number;
 
@@ -132,7 +139,7 @@ export async function refreshTokens(): Promise<AuthTokens> {
 }
 
 /**
- * Make an authenticated API request.
+ * Fetch an authenticated API response.
  * 
  * Automatically:
  * - Adds Authorization header
@@ -140,10 +147,10 @@ export async function refreshTokens(): Promise<AuthTokens> {
  * - Automatically refreshes token on 401 and retries
  * - Redirects to login if a protected request remains unauthorized
  */
-export async function apiRequest<T>(
+export async function apiFetch(
     endpoint: string,
     options: RequestInit = {},
-): Promise<T> {
+): Promise<Response> {
     const token = getToken();
 
     const headers: Record<string, string> = {
@@ -160,17 +167,10 @@ export async function apiRequest<T>(
         headers['Content-Type'] = 'application/json';
     }
 
-    const handleRequestFailure = (cause: unknown): never => {
-        if (options.signal?.aborted) {
-            throw cause;
-        }
-        throw new Error(GENERIC_API_ERROR_MESSAGE, { cause });
-    };
-
     const sendRequest = () => fetch(`${API_BASE}${endpoint}`, {
         ...options,
         headers,
-    }).catch(handleRequestFailure);
+    }).catch((cause: unknown) => throwRequestFailure(cause, options.signal));
     let response = await sendRequest();
 
     // Handle 401 (unauthorized) with automatic refresh
@@ -184,6 +184,7 @@ export async function apiRequest<T>(
     if (response.status === 401 && !isAuthEndpoint) {
         if (getRefreshToken()) {
             const refreshed = await refreshTokens().catch(() => null);
+            options.signal?.throwIfAborted();
             if (refreshed) {
                 headers['Authorization'] = `Bearer ${refreshed.access_token}`;
                 response = await sendRequest();
@@ -201,7 +202,15 @@ export async function apiRequest<T>(
         throw await readApiError(response);
     }
 
-    return response.json().catch(handleRequestFailure);
+    return response;
+}
+
+export async function apiRequest<T>(
+    endpoint: string,
+    options: RequestInit = {},
+): Promise<T> {
+    const response = await apiFetch(endpoint, options);
+    return response.json().catch((cause: unknown) => throwRequestFailure(cause, options.signal));
 }
 
 /**
@@ -214,10 +223,11 @@ export async function apiGet<T>(endpoint: string): Promise<T> {
 /**
  * POST request helper.
  */
-export async function apiPost<T>(endpoint: string, body?: unknown): Promise<T> {
+export async function apiPost<T>(endpoint: string, body?: unknown, signal?: AbortSignal): Promise<T> {
     return apiRequest<T>(endpoint, {
         method: 'POST',
         body: body ? JSON.stringify(body) : undefined,
+        signal,
     });
 }
 

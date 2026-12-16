@@ -8,6 +8,7 @@ import { Sparkles, ArrowDown } from "lucide-react";
 
 export function ChatMessages() {
     const { loadingConversation, loadingSubmit, messages } = useChat();
+    const isStreaming = messages.at(-1)?.isStreaming === true;
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const [showScrollBottom, setShowScrollBottom] = useState(false);
 
@@ -17,8 +18,8 @@ export function ChatMessages() {
 
     // Auto-scroll when new messages arrive or loading states change
     useEffect(() => {
-        scrollToBottom("smooth");
-    }, [messages, loadingSubmit, loadingConversation]);
+        scrollToBottom(isStreaming ? "instant" : "smooth");
+    }, [messages, loadingSubmit, loadingConversation, isStreaming]);
 
     // Track scroll position to show/hide "Scroll to bottom" button
     const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
@@ -52,8 +53,8 @@ export function ChatMessages() {
                                 )
                             )}
 
-                            {/* Thinking / Streaming Indicator */}
-                            {loadingSubmit && (
+                            {/* Thinking indicator */}
+                            {loadingSubmit && !isStreaming && (
                                 <div className="flex items-start gap-2 sm:gap-2.5 my-2.5 sm:my-3 animate-in fade-in-50 duration-200">
                                     <div className="flex size-6 sm:size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 border border-primary/20 text-primary mt-0.5">
                                         <Sparkles className="size-3.5 sm:size-4 animate-spin" />

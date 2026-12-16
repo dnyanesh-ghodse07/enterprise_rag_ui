@@ -55,7 +55,7 @@ export function MessageAI({ message }: { message: ChatMessage }) {
                 </div>
 
                 {/* Interactive Action Bar */}
-                <div className="flex items-center gap-1 mt-1 text-muted-foreground">
+                <div className={message.isStreaming ? "hidden" : "flex items-center gap-1 mt-1 text-muted-foreground"}>
                     <Button
                         type="button"
                         variant="ghost"

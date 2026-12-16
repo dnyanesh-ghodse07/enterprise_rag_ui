@@ -22,6 +22,8 @@ COPY . .
 # Build-time environment variables
 ARG VITE_API_URL=/api/v1
 ENV VITE_API_URL=$VITE_API_URL
+ARG VITE_CHAT_STREAMING=true
+ENV VITE_CHAT_STREAMING=$VITE_CHAT_STREAMING
 
 RUN npm run build
 

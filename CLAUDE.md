@@ -21,6 +21,7 @@ There is no test runner or test suite. To verify a change, run `npm run build` (
 ## Environment and API base URL
 
 - `VITE_API_URL` defaults to `http://localhost:8000/api/v1`.
+- `VITE_CHAT_STREAMING` defaults to `true`. Set it to `false` to receive complete chat replies as JSON.
 - **Dev proxy:** in `vite.config.ts`, when running `vite serve`, an absolute `VITE_API_URL` is rewritten to just its path (`/api/v1`), and the dev server proxies that path to the backend origin. In dev, browser requests therefore go same-origin, which avoids CORS. This does not happen in builds or `preview`.
 - Production: the `Dockerfile` builds with `VITE_API_URL=/api/v1` and serves `dist/` through nginx. It expects an `nginx.conf` that is not in this directory. `vercel.json` rewrites every route to `index.html` for SPA routing.
 - The `@/` alias maps to `src/`. Most existing code uses relative imports. shadcn components use `@/`.
@@ -31,7 +32,7 @@ There is no test runner or test suite. To verify a change, run `npm run build` (
 - `client.ts` is the single fetch wrapper. Its header comment says to never call raw `fetch()` from components. Use `apiGet`/`apiPost`/`apiPatch`/`apiDelete`/`apiUpload` (FormData), plus typed helpers for auth, team members and invitations.
   - JWT access and refresh tokens are kept in `localStorage` (`access_token`, `refresh_token`). On a 401 it calls `refreshTokens()` once, sharing a single in-flight refresh promise, and retries. If that still fails, it clears the tokens and does `window.location.href = '/login'`.
   - Errors are thrown as `ApiError(status, message)`. The message is taken from `error.message`, then the legacy FastAPI `detail`, then `message`. Network failures become `GENERIC_API_ERROR_MESSAGE`.
-- `stream.ts` (`streamChat`) is an SSE-over-POST client for `/chat/ask` with callbacks for plan, sources, token, done and error. **Nothing currently uses it:** `ChatContext` uses non-streaming `apiPost`.
+- `stream.ts` (`streamChat`) uses the authenticated client to read SSE from `/chat/ask`. `ChatContext` uses it for streaming and switches to JSON via `apiPost` when `VITE_CHAT_STREAMING=false`.
 - Login is an exception to "use the client": `AuthContext.login` posts `application/x-www-form-urlencoded` (`username`/`password`) directly to `/auth/login`, because the backend uses FastAPI OAuth2.
 
 ### Routing and layout
