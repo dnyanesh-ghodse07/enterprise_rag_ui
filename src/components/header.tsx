@@ -1,6 +1,6 @@
 import { SidebarTrigger } from "./ui/sidebar";
-import { User2, LogOut, KeyRound } from "lucide-react";
-import { useLocation, useNavigate } from "react-router";
+import { User2, LogOut, KeyRound, SquarePen } from "lucide-react";
+import { useLocation, useNavigate, useParams } from "react-router";
 import { ThemeToggle } from "./theme-toggle";
 import { Button } from "./ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./ui/dropdown-menu";
@@ -36,7 +36,7 @@ function ProfileMenu({ open: controlledOpen, setOpen: controlledSetOpen }: { ope
     return (
         <>
             <DropdownMenu open={open} onOpenChange={setOpen} modal={false}>
-                <DropdownMenuTrigger render={<Button variant="outline" size="icon-sm" aria-label="User Profile" />}>
+                <DropdownMenuTrigger render={<Button variant="outline" size="icon-sm" className="max-md:size-11" aria-label="User Profile" />}>
                     <User2 className="size-4" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
@@ -87,6 +87,9 @@ function ProfileMenu({ open: controlledOpen, setOpen: controlledSetOpen }: { ope
 
 export default function Header() {
     const location = useLocation();
+    const navigate = useNavigate();
+    const { id } = useParams();
+    const isChat = location.pathname.startsWith("/chat");
     const [openProfileMenu, setOpenProfileMenu] = useState(false);
 
     const getPageTitle = () => {
@@ -97,13 +100,18 @@ export default function Header() {
     };
 
     return (
-        <header className="flex justify-between items-center w-full py-2 px-3 sm:px-4 border-b bg-background shrink-0">
+        <header className="flex justify-between items-center w-full px-3 pb-1.5 pt-[max(0.375rem,env(safe-area-inset-top))] sm:px-4 md:py-2 border-b bg-background shrink-0">
             <div className="flex items-center gap-2 min-w-0">
-                <SidebarTrigger className="text-xl shrink-0" />
-                <h1 className="text-sm font-medium truncate">{getPageTitle()}</h1>
+                <SidebarTrigger className="text-xl shrink-0 max-md:size-11" />
+                <h1 className="text-base font-semibold truncate md:text-sm md:font-medium">{getPageTitle()}</h1>
             </div>
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <ThemeToggle />
+                {isChat && id && (
+                    <Button variant="ghost" size="icon" className="size-11 md:hidden" onClick={() => navigate("/chat/conversations")} aria-label="New chat">
+                        <SquarePen className="size-5" />
+                    </Button>
+                )}
+                <ThemeToggle className="max-md:size-11" />
                 <ProfileMenu open={openProfileMenu} setOpen={setOpenProfileMenu} />
             </div>
         </header>

@@ -196,18 +196,18 @@ export default function DocumentPage() {
 
             {/* View Tab Switcher */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-border/70 pb-3">
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2">
                     <button
                         type="button"
                         onClick={() => selectTab("documents")}
                         aria-pressed={activeTab === "documents"}
-                        className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all ${
+                        className={`inline-flex min-h-11 items-center justify-center gap-1 px-1.5 sm:min-h-0 sm:gap-2 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
                             activeTab === "documents"
                                 ? "bg-primary text-primary-foreground shadow-xs"
                                 : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
                         }`}
                     >
-                        <Files className="size-4" />
+                        <Files className="hidden size-4 sm:block" />
                         <span>Documents</span>
                         {showDocumentCountSkeleton ? (
                             <Skeleton as="span" className="h-3.5 w-5" aria-hidden="true" />
@@ -226,13 +226,13 @@ export default function DocumentPage() {
                         type="button"
                         onClick={() => selectTab("collections")}
                         aria-pressed={activeTab === "collections"}
-                        className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all ${
+                        className={`inline-flex min-h-11 items-center justify-center gap-1 px-1.5 sm:min-h-0 sm:gap-2 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
                             activeTab === "collections"
                                 ? "bg-primary text-primary-foreground shadow-xs"
                                 : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
                         }`}
                     >
-                        <Folder className="size-4" />
+                        <Folder className="hidden size-4 sm:block" />
                         <span>Collections</span>
                         {isLoadingCollections ? (
                             <Skeleton as="span" className="h-3.5 w-5" aria-hidden="true" />
@@ -251,7 +251,7 @@ export default function DocumentPage() {
                         type="button"
                         onClick={() => selectTab("jobs")}
                         aria-pressed={activeTab === "jobs"}
-                        className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all ${
+                        className={`inline-flex min-h-11 items-center justify-center gap-1 px-1.5 sm:min-h-0 sm:gap-2 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
                             activeTab === "jobs"
                                 ? "bg-primary text-primary-foreground shadow-xs"
                                 : "text-muted-foreground hover:text-foreground hover:bg-muted/60"

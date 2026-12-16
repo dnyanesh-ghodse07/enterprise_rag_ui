@@ -74,7 +74,7 @@ export default function AcceptInvitePage() {
     };
 
     return (
-        <div className="relative min-h-screen w-full flex items-center justify-center p-4 py-8 bg-background overflow-hidden">
+        <div className="relative min-h-svh w-full flex items-center justify-center px-4 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] bg-background overflow-hidden">
             <div className="absolute top-4 right-4 z-20">
                 <ThemeToggle />
             </div>
@@ -132,7 +132,7 @@ export default function AcceptInvitePage() {
                                         <Label htmlFor="email" className="text-xs font-medium">Email</Label>
                                         <div className="relative">
                                             <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
-                                            <Input id="email" value={preview.email} readOnly disabled className="pl-9 h-10 text-xs sm:text-sm" />
+                                            <Input id="email" value={preview.email} readOnly disabled className="pl-9 h-11 text-base sm:h-10 sm:text-sm" />
                                         </div>
                                     </div>
 
@@ -148,7 +148,7 @@ export default function AcceptInvitePage() {
                                                 value={fullName}
                                                 onChange={(e) => setFullName(e.target.value)}
                                                 disabled={isSubmitting}
-                                                className="pl-9 h-10 text-xs sm:text-sm"
+                                                className="pl-9 h-11 text-base sm:h-10 sm:text-sm"
                                             />
                                         </div>
                                     </div>
@@ -168,7 +168,7 @@ export default function AcceptInvitePage() {
                                                     value={password}
                                                     onChange={(e) => setPassword(e.target.value)}
                                                     disabled={isSubmitting}
-                                                    className="pl-9 pr-8 h-10 text-xs sm:text-sm"
+                                                    className="pl-9 pr-8 h-11 text-base sm:h-10 sm:text-sm"
                                                 />
                                                 <button
                                                     type="button"
@@ -195,13 +195,13 @@ export default function AcceptInvitePage() {
                                                     value={confirmPassword}
                                                     onChange={(e) => setConfirmPassword(e.target.value)}
                                                     disabled={isSubmitting}
-                                                    className="pl-9 h-10 text-xs sm:text-sm"
+                                                    className="pl-9 h-11 text-base sm:h-10 sm:text-sm"
                                                 />
                                             </div>
                                         </div>
                                     </div>
 
-                                    <Button type="submit" disabled={isSubmitting} className="w-full h-10 text-xs sm:text-sm font-semibold gap-2 mt-2">
+                                    <Button type="submit" disabled={isSubmitting} className="w-full h-11 sm:h-10 text-sm font-semibold gap-2 mt-2">
                                         {isSubmitting ? <Spinner className="size-4" /> : <ArrowRight className="size-4" />}
                                         {isSubmitting ? "Joining..." : `Join ${preview.tenant_name}`}
                                     </Button>

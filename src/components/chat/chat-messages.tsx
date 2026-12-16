@@ -23,7 +23,8 @@ export function ChatMessages() {
 
     // Track scroll position to show/hide "Scroll to bottom" button
     const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
-        const target = e.currentTarget;
+        const target = e.target;
+        if (!(target instanceof HTMLElement) || target.dataset.slot !== "scroll-area-viewport") return;
         const distanceFromBottom = target.scrollHeight - target.scrollTop - target.clientHeight;
         setShowScrollBottom(distanceFromBottom > 150);
     };
@@ -88,7 +89,7 @@ export function ChatMessages() {
                         variant="secondary"
                         size="sm"
                         onClick={() => scrollToBottom("smooth")}
-                        className="rounded-full shadow-md size-8 sm:size-9 p-0 bg-background/90 backdrop-blur-xs border border-border"
+                        className="rounded-full shadow-md size-11 md:size-9 p-0 bg-background/90 backdrop-blur-xs border border-border"
                         aria-label="Scroll to bottom"
                     >
                         <ArrowDown className="size-3.5 sm:size-4 text-foreground" />

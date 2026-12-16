@@ -206,7 +206,7 @@ export default function TeamPage() {
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     disabled={isInviting}
-                                    className="pl-9 h-9 text-xs sm:text-sm"
+                                    className="pl-9 h-11 sm:h-9 text-base sm:text-sm"
                                 />
                             </div>
                         </div>
@@ -285,7 +285,7 @@ export default function TeamPage() {
                         <ul className="divide-y divide-border/60">
                             {pending.map((inv) => (
                                 <li key={inv.id} className="py-2.5 flex flex-wrap items-center gap-x-3 gap-y-1">
-                                    <span className="text-sm font-medium truncate flex-1 min-w-40">{inv.email}</span>
+                                    <span className="text-sm font-medium truncate flex-1 basis-full min-w-0 sm:basis-40">{inv.email}</span>
                                     <Badge variant="secondary" className="capitalize">{inv.role}</Badge>
                                     <span className="text-[11px] text-muted-foreground">
                                         Expires {formatDate(inv.expires_at)}
@@ -296,7 +296,7 @@ export default function TeamPage() {
                                         size="sm"
                                         disabled={busyId === inv.id}
                                         onClick={() => handleRevoke(inv)}
-                                        className="h-7 text-xs text-destructive hover:text-destructive"
+                                        className="h-11 sm:h-7 text-xs text-destructive hover:text-destructive"
                                     >
                                         Revoke
                                     </Button>
@@ -340,9 +340,9 @@ export default function TeamPage() {
                             const busy = busyId === m.id;
                             return (
                                 <li key={m.id} className="py-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                                    <div className="flex-1 min-w-48">
-                                        <div className="text-sm font-medium flex items-center gap-2">
-                                            {m.full_name}
+                                    <div className="flex-1 basis-full min-w-0 sm:basis-48">
+                                        <div className="text-sm font-medium flex flex-wrap items-center gap-2">
+                                            <span className="wrap-anywhere">{m.full_name}</span>
                                             {isMe && <Badge variant="info">You</Badge>}
                                             {m.is_active === false && <Badge variant="destructive">Deactivated</Badge>}
                                         </div>
@@ -353,7 +353,7 @@ export default function TeamPage() {
                                         value={m.role}
                                         disabled={isMe || busy}
                                         onChange={(e) => handleMemberChange(m, { role: e.target.value as MemberRole })}
-                                        className={`${selectClass} w-28`}
+                                        className={`${selectClass} max-sm:h-11 w-28`}
                                     >
                                         {ROLES.map((r) => (
                                             <option key={r.value} value={r.value}>{r.label}</option>
@@ -364,7 +364,7 @@ export default function TeamPage() {
                                         size="sm"
                                         disabled={isMe || busy}
                                         onClick={() => handleMemberChange(m, { is_active: m.is_active === false })}
-                                        className="h-8 w-24 text-xs"
+                                        className="h-11 sm:h-8 w-24 text-xs"
                                     >
                                         {busy ? <Spinner className="size-3.5" /> : m.is_active === false ? "Reactivate" : "Deactivate"}
                                     </Button>

@@ -33,7 +33,7 @@ export default function DocHeader({
                     size="sm"
                     onClick={onRefresh}
                     disabled={isRefreshing}
-                    className="text-xs sm:text-sm"
+                    className="max-sm:h-11 text-xs sm:text-sm"
                     aria-label="Refresh documents"
                 >
                     <RefreshCw className={`size-3.5 mr-1.5 ${isRefreshing ? "animate-spin" : ""}`} />
@@ -45,7 +45,7 @@ export default function DocHeader({
                         variant="outline"
                         size="sm"
                         onClick={onNewCollection}
-                        className="text-xs sm:text-sm font-medium"
+                        className="max-sm:h-11 text-xs sm:text-sm font-medium"
                     >
                         <FolderPlus className="size-3.5 mr-1.5 text-purple-500" />
                         New Collection
@@ -55,7 +55,7 @@ export default function DocHeader({
                 <Button
                     size="sm"
                     onClick={onToggleUpload}
-                    className="text-xs sm:text-sm font-medium"
+                    className="max-sm:h-11 text-xs sm:text-sm font-medium"
                 >
                     {showUploadForm ? (
                         <>

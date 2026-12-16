@@ -112,7 +112,7 @@ export default function RegisterPage() {
     };
 
     return (
-        <div className="relative min-h-screen w-full flex items-center justify-center p-4 py-8 bg-background overflow-hidden selection:bg-primary/20">
+        <div className="relative min-h-svh w-full flex items-center justify-center px-4 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] bg-background overflow-hidden selection:bg-primary/20">
             {/* Top right Theme Toggle */}
             <div className="absolute top-4 right-4 z-20">
                 <ThemeToggle />
@@ -172,7 +172,7 @@ export default function RegisterPage() {
                                         onChange={(e) => setFullName(e.target.value)}
                                         disabled={isLoading}
                                         required
-                                        className="pl-9 h-10 text-xs sm:text-sm"
+                                        className="pl-9 h-11 text-base sm:h-10 sm:text-sm"
                                     />
                                 </div>
                             </div>
@@ -192,7 +192,7 @@ export default function RegisterPage() {
                                         onChange={(e) => setEmail(e.target.value)}
                                         disabled={isLoading}
                                         required
-                                        className="pl-9 h-10 text-xs sm:text-sm"
+                                        className="pl-9 h-11 text-base sm:h-10 sm:text-sm"
                                     />
                                 </div>
                             </div>
@@ -213,7 +213,7 @@ export default function RegisterPage() {
                                             onChange={(e) => handleOrgNameChange(e.target.value)}
                                             disabled={isLoading}
                                             required
-                                            className="pl-9 h-10 text-xs sm:text-sm"
+                                            className="pl-9 h-11 text-base sm:h-10 sm:text-sm"
                                         />
                                     </div>
                                 </div>
@@ -235,7 +235,7 @@ export default function RegisterPage() {
                                             }}
                                             disabled={isLoading}
                                             required
-                                            className="pl-9 h-10 text-xs sm:text-sm font-mono"
+                                            className="pl-9 h-11 text-base sm:h-10 sm:text-sm font-mono"
                                         />
                                     </div>
                                 </div>
@@ -258,7 +258,7 @@ export default function RegisterPage() {
                                             disabled={isLoading}
                                             required
                                             minLength={8}
-                                            className="pl-9 pr-8 h-10 text-xs sm:text-sm"
+                                            className="pl-9 pr-8 h-11 text-base sm:h-10 sm:text-sm"
                                         />
                                         <button
                                             type="button"
@@ -286,7 +286,7 @@ export default function RegisterPage() {
                                             disabled={isLoading}
                                             required
                                             minLength={8}
-                                            className="pl-9 h-10 text-xs sm:text-sm"
+                                            className="pl-9 h-11 text-base sm:h-10 sm:text-sm"
                                         />
                                     </div>
                                 </div>
@@ -296,7 +296,7 @@ export default function RegisterPage() {
                             <Button
                                 type="submit"
                                 disabled={isLoading}
-                                className="w-full h-10 text-xs sm:text-sm font-semibold gap-2 mt-2 shadow-sm"
+                                className="w-full h-11 sm:h-10 text-sm font-semibold gap-2 mt-2 shadow-sm"
                             >
                                 {isLoading ? (
                                     <>

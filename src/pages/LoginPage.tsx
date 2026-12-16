@@ -68,7 +68,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen w-full flex items-center justify-center p-4 bg-background overflow-hidden selection:bg-primary/20">
+    <div className="relative min-h-svh w-full flex items-center justify-center px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] bg-background overflow-hidden selection:bg-primary/20">
       {/* Top right Theme Toggle */}
       <div className="absolute top-4 right-4 z-20">
         <ThemeToggle />
@@ -128,7 +128,7 @@ export default function LoginPage() {
                     onChange={(e) => setEmail(e.target.value)}
                     disabled={isLoading}
                     required
-                    className="pl-9 h-10 text-xs sm:text-sm"
+                    className="pl-9 h-11 text-base sm:h-10 sm:text-sm"
                   />
                 </div>
               </div>
@@ -150,7 +150,7 @@ export default function LoginPage() {
                     onChange={(e) => setPassword(e.target.value)}
                     disabled={isLoading}
                     required
-                    className="pl-9 pr-9 h-10 text-xs sm:text-sm"
+                    className="pl-9 pr-9 h-11 text-base sm:h-10 sm:text-sm"
                   />
                   <button
                     type="button"
@@ -174,7 +174,7 @@ export default function LoginPage() {
               <Button
                 type="submit"
                 disabled={isLoading}
-                className="w-full h-10 text-xs sm:text-sm font-semibold gap-2 mt-2 shadow-sm"
+                className="w-full h-11 sm:h-10 text-sm font-semibold gap-2 mt-2 shadow-sm"
               >
                 {isLoading ? (
                   <>

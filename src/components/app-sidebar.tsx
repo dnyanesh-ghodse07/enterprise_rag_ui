@@ -125,7 +125,7 @@ export function AppSidebar() {
                     <Button
                         onClick={handleNewChat}
                         size="sm"
-                        className="w-full justify-center gap-2 h-9 text-xs font-semibold shadow-xs"
+                        className="w-full justify-center gap-2 h-11 md:h-9 text-sm md:text-xs font-semibold shadow-xs"
                     >
                         <Plus className="size-4" />
                         <span>New Chat</span>
@@ -141,7 +141,7 @@ export function AppSidebar() {
                             if (isMobile) setOpenMobile(false);
                             navigate("/chat/conversations");
                         }}
-                        className={`w-full justify-start text-xs h-8.5 font-medium px-2.5 ${isChatActive && !id ? "bg-sidebar-accent text-sidebar-accent-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
+                        className={`w-full justify-start text-sm md:text-xs h-11 md:h-8.5 font-medium px-2.5 ${isChatActive && !id ? "bg-sidebar-accent text-sidebar-accent-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
                             }`}
                     >
                         <MessageSquare className="size-4 mr-2 shrink-0 text-primary" />
@@ -155,7 +155,7 @@ export function AppSidebar() {
                             if (isMobile) setOpenMobile(false);
                             navigate("/documents");
                         }}
-                        className={`w-full justify-start text-xs h-8.5 font-medium px-2.5 ${isDocumentsActive ? "bg-sidebar-accent text-sidebar-accent-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
+                        className={`w-full justify-start text-sm md:text-xs h-11 md:h-8.5 font-medium px-2.5 ${isDocumentsActive ? "bg-sidebar-accent text-sidebar-accent-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
                             }`}
                     >
                         <Files className="size-4 mr-2 shrink-0 text-purple-500" />
@@ -170,7 +170,7 @@ export function AppSidebar() {
                                 if (isMobile) setOpenMobile(false);
                                 navigate("/team");
                             }}
-                            className={`w-full justify-start text-xs h-8.5 font-medium px-2.5 ${isTeamActive ? "bg-sidebar-accent text-sidebar-accent-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
+                            className={`w-full justify-start text-sm md:text-xs h-11 md:h-8.5 font-medium px-2.5 ${isTeamActive ? "bg-sidebar-accent text-sidebar-accent-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
                                 }`}
                         >
                             <Users className="size-4 mr-2 shrink-0 text-emerald-500" />
@@ -220,7 +220,7 @@ export function AppSidebar() {
                                             <button
                                                 type="button"
                                                 onClick={() => handleConversationClick(conversation)}
-                                                className="flex-1 text-left px-2.5 py-2 truncate flex items-center gap-2 min-w-0"
+                                                className="flex-1 text-left px-2.5 py-2 truncate flex items-center gap-2 min-w-0 max-md:min-h-11 max-md:text-sm"
                                                 title={conversation.title || "New Chat"}
                                             >
                                                 <MessageSquare className={`size-3.5 shrink-0 ${isActive ? "text-primary" : "opacity-60"}`} />
@@ -236,7 +236,7 @@ export function AppSidebar() {
                                                     e.stopPropagation();
                                                     setConversationToDelete(conversation);
                                                 }}
-                                                className="opacity-0 group-hover:opacity-100 focus:opacity-100 p-1.5 mr-1 rounded-md text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all shrink-0"
+                                                className="grid size-11 place-items-center md:size-auto md:opacity-0 group-hover:opacity-100 focus:opacity-100 p-1.5 mr-1 rounded-md text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors shrink-0"
                                                 title="Delete conversation"
                                                 aria-label="Delete conversation"
                                             >

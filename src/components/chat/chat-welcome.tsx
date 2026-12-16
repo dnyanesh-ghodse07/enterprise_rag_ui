@@ -43,7 +43,7 @@ export function ChatWelcome() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-[280px] sm:min-h-[380px] h-full max-w-2xl mx-auto px-3 sm:px-4 py-4 sm:py-8 text-center animate-in fade-in-50 duration-200">
+    <div className="flex flex-col items-center justify-center min-h-full max-w-2xl mx-auto px-4 py-6 sm:py-8 text-center animate-in fade-in-50 duration-200">
       {/* Glowing Hero Icon */}
       <div className="relative mb-3 sm:mb-4">
         <div className="absolute inset-0 rounded-2xl bg-primary/20 blur-xl animate-pulse" />
@@ -53,10 +53,10 @@ export function ChatWelcome() {
       </div>
 
       {/* Heading & Subtitle */}
-      <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-foreground">
+      <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
         How can Rio AI assist you today?
-      </h1>
-      <p className="text-xs sm:text-sm text-muted-foreground mt-1 max-w-md leading-relaxed px-2">
+      </h2>
+      <p className="text-sm text-muted-foreground mt-1 max-w-md leading-relaxed px-2">
         Ask questions, synthesize findings, and explore insights grounded in
         your uploaded documents and collections.
       </p>
@@ -70,7 +70,7 @@ export function ChatWelcome() {
               key={idx}
               type="button"
               onClick={() => handleSelectPrompt(item.prompt)}
-              className="group relative flex flex-col justify-between p-2.5 sm:p-3.5 rounded-xl border border-border/80 bg-card hover:bg-muted/50 hover:border-primary/40 transition-all duration-200 hover:shadow-xs text-left"
+              className="group relative flex flex-col justify-between p-3 sm:p-3.5 rounded-xl border border-border/80 bg-card active:bg-muted hover:bg-muted/50 hover:border-primary/40 transition-colors text-left"
             >
               <div className="flex items-start justify-between gap-2 mb-1">
                 <div className="flex size-6 sm:size-7 items-center justify-center rounded-lg bg-muted text-foreground/80 group-hover:bg-primary/10 group-hover:text-primary transition-colors">
@@ -79,10 +79,10 @@ export function ChatWelcome() {
                 <ArrowUpRight className="size-3.5 text-muted-foreground/60 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </div>
               <div>
-                <h3 className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors">
+                <h3 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
                   {item.title}
                 </h3>
-                <p className="text-[10px] sm:text-[11px] text-muted-foreground line-clamp-2 mt-0.5 leading-snug">
+                <p className="text-xs text-muted-foreground line-clamp-2 mt-0.5 leading-snug">
                   {item.description}
                 </p>
               </div>

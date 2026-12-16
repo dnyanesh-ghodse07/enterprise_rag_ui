@@ -19,7 +19,7 @@ export function ChatComposer() {
     }, [question]);
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-        if (e.key === "Enter" && !e.shiftKey) {
+        if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
             e.preventDefault();
             if (canSubmit) {
                 handleChat();
@@ -37,7 +37,7 @@ export function ChatComposer() {
     const canSubmit = Boolean(question.trim()) && !loadingSubmit && !loadingConversation;
 
     return (
-        <div className="w-full max-w-3xl mx-auto px-2.5 sm:px-4 pb-2 sm:pb-4 pt-1 shrink-0">
+        <div className="w-full max-w-3xl mx-auto px-3 sm:px-4 pb-2 sm:pb-4 pt-1 shrink-0 bg-background">
             <div role="alert">
                 {chatError && (
                     <div className="mb-2 flex items-start gap-2 rounded-lg border border-destructive/20 bg-destructive/10 px-3 py-2 text-xs text-destructive sm:text-sm">
@@ -55,9 +55,11 @@ export function ChatComposer() {
                         onChange={(e) => setQuestion(e.target.value)}
                         onKeyDown={handleKeyDown}
                         placeholder="Ask Rio AI about your documents, summarize content..."
+                        aria-label="Ask Rio AI"
+                        enterKeyHint="send"
                         rows={1}
                         disabled={loadingSubmit}
-                        className="flex-1 bg-transparent text-xs sm:text-sm text-foreground placeholder:text-muted-foreground/70 resize-none outline-none leading-relaxed min-h-[40px] sm:min-h-[44px] max-h-[140px] sm:max-h-[160px] py-1 px-1"
+                        className="min-w-0 flex-1 bg-transparent text-base md:text-sm text-foreground placeholder:text-muted-foreground/70 resize-none outline-none leading-relaxed min-h-11 max-h-40 py-2 px-1"
                     />
 
                     {/* Clear Button */}
@@ -65,7 +67,7 @@ export function ChatComposer() {
                         <button
                             type="button"
                             onClick={handleClear}
-                            className="size-7 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-colors shrink-0 mb-0.5"
+                            className="size-11 md:size-7 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-colors shrink-0"
                             title="Clear input"
                             aria-label="Clear input"
                         >
@@ -79,7 +81,7 @@ export function ChatComposer() {
                         onClick={() => handleChat()}
                         disabled={!canSubmit}
                         size="sm"
-                        className={`size-8 sm:size-9 rounded-lg sm:rounded-xl p-0 shrink-0 transition-all shadow-xs mb-0.5 ${
+                        className={`size-11 md:size-9 rounded-xl p-0 shrink-0 transition-all shadow-xs active:scale-95 ${
                             canSubmit
                                 ? "bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-105 active:scale-95"
                                 : "opacity-40 cursor-not-allowed"
@@ -95,7 +97,7 @@ export function ChatComposer() {
                 </div>
 
                 {/* Bottom Context & Hints Bar */}
-                <div className="flex items-center justify-between px-2.5 sm:px-3.5 py-1 sm:py-1.5 border-t border-border/40 bg-muted/30 text-[10px] sm:text-[11px] text-muted-foreground">
+                <div className="hidden md:flex items-center justify-between px-3.5 py-1.5 border-t border-border/40 bg-muted/30 text-[11px] text-muted-foreground">
                     <div className="flex items-center gap-1.5 font-medium text-foreground/75 truncate">
                         <FileSearch className="size-3 text-primary shrink-0" />
                         <span className="truncate">Grounded in Knowledge Base</span>
