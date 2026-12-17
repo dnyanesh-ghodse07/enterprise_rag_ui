@@ -6,6 +6,7 @@ import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { Check, Copy } from "lucide-react";
 import { Button } from "./button";
+import { linkCitations } from "../../lib/citations";
 
 
 export interface MarkdownProps {
@@ -14,13 +15,7 @@ export interface MarkdownProps {
     onCitationClick?: (index: number) => void;
 }
 
-const CITATION_PATTERN = /(?<!\w)\[(\d+)\](?!\()/g;
 const CITATION_HREF = /^#cite-(\d+)$/;
-
-// Turns "[2]" into a "#cite-2" link; leaves real markdown links alone.
-function linkCitations(content: string): string {
-    return content.replace(CITATION_PATTERN, "[$1](#cite-$1)");
-}
 
 function MarkdownLink({ href, children }: { href?: string; children?: ReactNode }) {
     const external = href?.startsWith("http");

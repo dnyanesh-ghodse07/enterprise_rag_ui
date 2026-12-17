@@ -1,10 +1,11 @@
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Copy, Check, ThumbsUp, ThumbsDown, User } from "lucide-react";
 import { Button } from "../ui/button";
 import { Badge } from "../ui/badge";
 import { Markdown } from "../ui/markdown";
 import { SourceList } from "./source-list";
 import { SourcesSheet } from "./sources-sheet";
+import { buildSourceView, countPassages } from "./source-utils";
 import type { ChatMessage } from "../../types";
 
 export function MessageUser({ message }: { message: ChatMessage }) {
@@ -26,8 +27,11 @@ export function MessageAI({ message }: { message: ChatMessage }) {
     const [copied, setCopied] = useState(false);
     const [feedback, setFeedback] = useState<"like" | "dislike" | null>(null);
     const [activeSource, setActiveSource] = useState<number | null>(null);
-    const sources = message.sources ?? [];
-    const hasSources = sources.length > 0;
+    const hasSources = Boolean(message.sources?.length);
+    const sourceView = useMemo(
+        () => buildSourceView(message.sources ?? [], message.content),
+        [message.sources, message.content],
+    );
 
     const openSource = useCallback(
         (index: number) => {
@@ -66,7 +70,14 @@ export function MessageAI({ message }: { message: ChatMessage }) {
                     <Markdown content={message.content} onCitationClick={hasSources ? openSource : undefined} />
                 </div>
 
-                {!message.isStreaming && <SourceList sources={sources} onSelect={openSource} />}
+                {!message.isStreaming && (
+                    <SourceList
+                        groups={sourceView.cited}
+                        hiddenCount={countPassages(sourceView.uncited)}
+                        onSelect={openSource}
+                        onShowHidden={() => openSource(sourceView.uncited[0].sources[0].index)}
+                    />
+                )}
 
                 {/* Interactive Action Bar */}
                 <div className={message.isStreaming ? "hidden" : "flex items-center gap-1 mt-1 text-muted-foreground"}>
@@ -122,7 +133,7 @@ export function MessageAI({ message }: { message: ChatMessage }) {
 
             {hasSources && (
                 <SourcesSheet
-                    sources={sources}
+                    view={sourceView}
                     activeIndex={activeSource}
                     onClose={() => setActiveSource(null)}
                 />
