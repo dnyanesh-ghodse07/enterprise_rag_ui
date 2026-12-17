@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { Copy, Check, ThumbsUp, ThumbsDown, User } from "lucide-react";
 import { Button } from "../ui/button";
 import { Badge } from "../ui/badge";
 import { Markdown } from "../ui/markdown";
+import { SourceList } from "./source-list";
+import { SourcesSheet } from "./sources-sheet";
 import type { ChatMessage } from "../../types";
 
 export function MessageUser({ message }: { message: ChatMessage }) {
@@ -23,6 +25,16 @@ export function MessageUser({ message }: { message: ChatMessage }) {
 export function MessageAI({ message }: { message: ChatMessage }) {
     const [copied, setCopied] = useState(false);
     const [feedback, setFeedback] = useState<"like" | "dislike" | null>(null);
+    const [activeSource, setActiveSource] = useState<number | null>(null);
+    const sources = message.sources ?? [];
+    const hasSources = sources.length > 0;
+
+    const openSource = useCallback(
+        (index: number) => {
+            if (message.sources?.some((source) => source.index === index)) setActiveSource(index);
+        },
+        [message.sources],
+    );
 
     const handleCopy = async () => {
         try {
@@ -51,8 +63,10 @@ export function MessageAI({ message }: { message: ChatMessage }) {
 
                 {/* Message Body with Markdown */}
                 <div className="shadow-xs text-sm text-foreground overflow-hidden wrap-anywhere">
-                    <Markdown content={message.content} />
+                    <Markdown content={message.content} onCitationClick={hasSources ? openSource : undefined} />
                 </div>
+
+                {!message.isStreaming && <SourceList sources={sources} onSelect={openSource} />}
 
                 {/* Interactive Action Bar */}
                 <div className={message.isStreaming ? "hidden" : "flex items-center gap-1 mt-1 text-muted-foreground"}>
@@ -105,6 +119,14 @@ export function MessageAI({ message }: { message: ChatMessage }) {
                     </Button>
                 </div>
             </div>
+
+            {hasSources && (
+                <SourcesSheet
+                    sources={sources}
+                    activeIndex={activeSource}
+                    onClose={() => setActiveSource(null)}
+                />
+            )}
         </div>
     );
 }
