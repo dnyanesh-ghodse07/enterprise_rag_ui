@@ -109,6 +109,7 @@ export interface SourceReference {
     page_number?: number;
     section_heading?: string;
     relevance_score: number;
+    content?: string;
 }
 
 export interface ChatMetadata {

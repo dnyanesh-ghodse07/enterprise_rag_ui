@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
@@ -11,6 +11,51 @@ import { Button } from "./button";
 export interface MarkdownProps {
     content: string;
     className?: string;
+    onCitationClick?: (index: number) => void;
+}
+
+const CITATION_PATTERN = /(?<!\w)\[(\d+)\](?!\()/g;
+const CITATION_HREF = /^#cite-(\d+)$/;
+
+// Turns "[2]" into a "#cite-2" link; leaves real markdown links alone.
+function linkCitations(content: string): string {
+    return content.replace(CITATION_PATTERN, "[$1](#cite-$1)");
+}
+
+function MarkdownLink({ href, children }: { href?: string; children?: ReactNode }) {
+    const external = href?.startsWith("http");
+    return (
+        <a
+            href={href}
+            className="font-medium text-primary underline underline-offset-4"
+            rel={external ? "noopener noreferrer" : undefined}
+            target={external ? "_blank" : undefined}
+        >
+            {children}
+        </a>
+    );
+}
+
+function withCitations(onCitationClick: (index: number) => void): Components {
+    return {
+        ...markdownComponents,
+        a: ({ href, children }) => {
+            const match = CITATION_HREF.exec(href ?? "");
+            if (!match) return <MarkdownLink href={href}>{children}</MarkdownLink>;
+
+            const index = Number(match[1]);
+            return (
+                <button
+                    type="button"
+                    onClick={() => onCitationClick(index)}
+                    aria-label={`Show source ${index}`}
+                    className="mx-0.5 inline-flex h-4 min-w-4 -translate-y-1 items-center justify-center rounded-full bg-primary/10 px-1 align-baseline text-[10px] font-semibold leading-none text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                >
+                    {index}
+                </button>
+            );
+        },
+    };
 }
 
 function CodeBlock({
@@ -114,16 +159,7 @@ const markdownComponents: Components = {
         </p>
     ),
 
-    a: ({ href, children }) => (
-        <a
-            href={href}
-            className="font-medium text-primary underline underline-offset-4"
-            rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
-            target={href?.startsWith("http") ? "_blank" : undefined}
-        >
-            {children}
-        </a>
-    ),
+    a: ({ href, children }) => <MarkdownLink href={href}>{children}</MarkdownLink>,
 
     ul: ({ children }) => (
         <ul className="my-4 ml-6 list-disc space-y-2">
@@ -220,16 +256,23 @@ const markdownComponents: Components = {
 export function Markdown({
     content,
     className = "",
+    onCitationClick,
 }: MarkdownProps) {
+    const components = useMemo(
+        () => (onCitationClick ? withCitations(onCitationClick) : markdownComponents),
+        [onCitationClick],
+    );
+    const text = onCitationClick ? linkCitations(content) : content;
+
     return (
         <article
             className={`min-w-0 break-words text-sm leading-7 text-foreground ${className}`}
         >
             <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
-                components={markdownComponents}
+                components={components}
             >
-                {content}
+                {text}
             </ReactMarkdown>
         </article>
     );
